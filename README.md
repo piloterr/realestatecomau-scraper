@@ -188,7 +188,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[]` | object[] |  |
 | `results[].id` | integer |  |
 | `results[].url` | string |  |
-| `results[].badge` | object |  |
+| `results[].badge` | null |  |
 | `results[].image` | string |  |
 | `results[].price` | integer |  |
 | `results[].state` | string |  |
@@ -199,7 +199,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].currency` | string |  |
 | `results[].postcode` | string |  |
 | `results[].bathrooms` | integer |  |
-| `results[].price_max` | object |  |
+| `results[].price_max` | null |  |
 | `results[].agent_name` | string |  |
 | `results[].car_spaces` | integer |  |
 | `results[].agency_name` | string |  |
