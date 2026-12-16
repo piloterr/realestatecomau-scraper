@@ -14,7 +14,7 @@ Use it for property price monitoring, market analytics, investment sourcing or r
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [realestate.com.au Search API](#realestatecomau-search-api) | `/v2/realestatecomau/search` | 2 | Search realestate.com.au buy, rent, or sold results. A place such as Sydney, NSW defaults to homes for sale. Each card has price, address, rooms, and a property URL. |
+| [realestate.com.au Search API](#realestatecomau-search-api) | `/v2/realestatecomau/search` | 200 | Search realestate.com.au buy, rent, or sold results. A place such as Sydney, NSW defaults to homes for sale. Each card has price, address, rooms, and a property URL. |
 
 ## Table of contents
 
@@ -46,7 +46,7 @@ pip install requests        # Python
 
 Search realestate.com.au buy, rent, or sold results. A place such as Sydney, NSW defaults to homes for sale. Each card has price, address, rooms, and a property URL.
 
-`GET | POST https://api.piloterr.com/v2/realestatecomau/search` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/realestatecomau/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -253,7 +253,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/realestatecomau/search` **2**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/realestatecomau/search` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the realestate.com.au API return?
 
