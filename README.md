@@ -8,13 +8,13 @@
 
 The **Piloterr realestate.com.au Scraper API** lets you extract public data from realestate.com.au as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **realestate.com.au Search API** — Search realestate.com.au buy, rent, or sold results.
+- **realestate.com.au Search API** — Search realestate.com.au homes for sale, for rent or sold, with price in AUD, address, bedrooms, bathrooms, car spaces, agent and agency.
 
 Use it for property price monitoring, market analytics, investment sourcing or rental yield models.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [realestate.com.au Search API](#realestatecomau-search-api) | `/v2/realestatecomau/search` | 200 | Search realestate.com.au buy, rent, or sold results. A place such as Sydney, NSW defaults to homes for sale. Each card has price, address, rooms, and a property URL. |
+| [realestate.com.au Search API](#realestatecomau-search-api) | `/v2/realestatecomau/search` | 200 | Search realestate.com.au homes for sale, for rent or sold, with price in AUD, address, bedrooms, bathrooms, car spaces, agent and agency. |
 
 ## Table of contents
 
@@ -44,7 +44,7 @@ pip install requests        # Python
 
 ## realestate.com.au Search API
 
-Search realestate.com.au buy, rent, or sold results. A place such as Sydney, NSW defaults to homes for sale. Each card has price, address, rooms, and a property URL.
+Search realestate.com.au homes for sale, for rent or sold, with price in AUD, address, bedrooms, bathrooms, car spaces, agent and agency.
 
 `GET | POST https://api.piloterr.com/v2/realestatecomau/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
