@@ -1,10 +1,10 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="realestate.com.au Scraper API by Piloterr – scrape realestate.com.au data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=realestatecomau-scraper"><img src="images/banner.png" alt="realestate.com.au Scraper API by Piloterr – scrape realestate.com.au data as JSON" width="100%"></a>
 </p>
 
 # realestate.com.au Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=realestatecomau-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr realestate.com.au Scraper API** lets you extract public data from realestate.com.au as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
@@ -30,7 +30,7 @@ Use it for property price monitoring, market analytics, investment sourcing or r
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=realestatecomau-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -52,10 +52,10 @@ Search realestate.com.au homes for sale, for rent or sold, with price in AUD, ad
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Place or a realestate.com.au results URL. |
-| `channel` | string | — | buy, rent, or sold. Used when query is a place. |
-| `page` | number | — | Page from 1. |
-| `return_page_source` | boolean | — | Optional. Default false. |
+| `query` | string | ✅ | Place, or a realestate.com.au buy, rent or sold results URL. Example: Sydney, NSW |
+| `channel` | string | — | buy, rent or sold, used when query is a place. Default buy. Example: rent |
+| `page` | number | — | Results page, from 1. Default 1. Example: 2 |
+| `return_page_source` | boolean | — | Return the page HTML instead of the parsed cards. Example: false |
 
 ### Python example
 
@@ -97,7 +97,7 @@ type RealestateComAuSearch = {
     postcode?: string;
     bathrooms?: number;
     price_max?: unknown;
-    agent_name?: string;
+    agent_name?: unknown;
     car_spaces?: number;
     agency_name?: string;
     building_size?: number;
@@ -162,7 +162,7 @@ Example response from the API reference, abridged — real values depend on the 
       "postcode": "2000",
       "bathrooms": 2,
       "price_max": null,
-      "agent_name": "Leanne Pan",
+      "agent_name": null,
       "car_spaces": 1,
       "agency_name": "Ray White Residential - Sydney CBD",
       "building_size": 107,
@@ -185,7 +185,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Listing cards: address, price, rooms, size, property type, agent, agency, image. |
 | `results[].id` | integer |  |
 | `results[].url` | string |  |
 | `results[].badge` | null |  |
@@ -200,14 +200,14 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].postcode` | string |  |
 | `results[].bathrooms` | integer |  |
 | `results[].price_max` | null |  |
-| `results[].agent_name` | string |  |
+| `results[].agent_name` | null |  |
 | `results[].car_spaces` | integer |  |
 | `results[].agency_name` | string |  |
 | `results[].building_size` | integer |  |
 | `results[].price_display` | string |  |
 | `results[].property_type` | string |  |
 | `results[].building_size_display` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page, total_results, total_pages, next. |
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 
@@ -238,7 +238,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — realestate.com.au plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — realestate.com.au plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=realestatecomau-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -254,7 +254,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/realestatecomau/search` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/realestatecomau/search` **200**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=realestatecomau-scraper) for plans.
 
 ### What data does the realestate.com.au API return?
 
@@ -301,20 +301,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=realestatecomau-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=realestatecomau-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=realestatecomau-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=realestatecomau-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>realestate.com.au is a trademark of its respective owner. This repository is not affiliated with or endorsed by realestate.com.au. Examples are released under the MIT license.</sub>
